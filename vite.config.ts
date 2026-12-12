@@ -18,7 +18,7 @@ export default defineConfig(({ mode }) => {
   const host = tailscaleIp() ?? "localhost";
   return {
     plugins: [react(), tailwindcss()],
-    server: { host, proxy, allowedHosts },
-    preview: { host, proxy, allowedHosts },
+    server: { host, port: 6180, strictPort: true, proxy, allowedHosts },
+    preview: { host, port: 6181, strictPort: true, proxy, allowedHosts },
   };
 });
