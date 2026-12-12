@@ -1,0 +1,34 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Public Sans Variable", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --color-paper: #e6ebee;
+  --color-sheet: #f6f8f9;
+  --color-rule: #c3ccd3;
+  --color-ink: #1b2a3a;
+  --color-ink-soft: #52616f;
+  --color-marker: #f3dc5a;
+  --color-leak: #a8332b;
+  --color-clear: #2f6b63;
+}
+
+html {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+.marker {
+  background: linear-gradient(transparent 55%, var(--color-marker) 55%, var(--color-marker) 92%, transparent 92%);
+  padding: 0 0.15em;
+}
