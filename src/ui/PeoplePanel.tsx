@@ -39,8 +39,8 @@ function useEmailStatus(email: string): string | null {
 function EmailLine({ email }: { email: string }) {
   const status = useEmailStatus(email);
   return (
-    <div>
-      <Link to={targetPath(emailOf(email))} className="font-mono text-sm underline decoration-rule underline-offset-2 hover:decoration-ink">
+    <div className="min-w-0">
+      <Link to={targetPath(emailOf(email))} className="font-mono text-sm break-all underline decoration-rule underline-offset-2 hover:decoration-ink">
         {email}
       </Link>
       {status && <p className="text-sm text-clear">{status}</p>}
@@ -53,11 +53,11 @@ function PersonRow({ person, selected, onSelect }: { person: Person; selected: b
   const role = [person.titles[0], person.companies[0]].filter(Boolean).join(", ");
   const links = person.links.map((l) => [l, safeHref(l)] as const).filter((pair): pair is readonly [string, string] => pair[1] !== null);
   return (
-    <tr aria-label={person.label} className="align-top">
-      <td className="py-2 pr-3">
+    <tr aria-label={person.label} className="align-top max-md:grid max-md:grid-cols-[2rem_minmax(0,1fr)] max-md:py-3">
+      <td className="py-2 pr-3 max-md:row-span-5 max-md:py-0">
         {person.emails.length > 0 && <input type="checkbox" aria-label={`Select ${person.label}`} checked={selected} onChange={(e) => onSelect(e.target.checked)} />}
       </td>
-      <td className="min-w-0 py-2 pr-4">
+      <td className="min-w-0 py-2 pr-4 max-md:pb-1 max-md:col-start-2 max-md:py-0">
         {named && <p className="font-semibold">{person.label}</p>}
         {person.emails.map((email) => (
           <EmailLine key={email} email={email} />
@@ -68,18 +68,18 @@ function PersonRow({ person, selected, onSelect }: { person: Person; selected: b
           </p>
         ))}
       </td>
-      <td className="py-2 pr-4 text-sm">{role}</td>
-      <td className="py-2 pr-4 text-sm text-ink-soft">{person.locations[0]}</td>
-      <td className="py-2 pr-4 text-sm">
+      <td className="py-2 pr-4 text-sm max-md:col-start-2 max-md:py-0">{role}</td>
+      <td className="py-2 pr-4 text-sm text-ink-soft max-md:col-start-2 max-md:py-0">{person.locations[0]}</td>
+      <td className="py-2 pr-4 text-sm max-md:col-start-2 max-md:py-0">
         {links.slice(0, MAX_LINKS).map(([text, href]) => (
-          <p key={href} className="max-w-56 truncate">
+          <p key={href} className="truncate md:max-w-56">
             <a href={href} target="_blank" rel="noreferrer noopener" className="underline decoration-rule underline-offset-2 hover:decoration-ink">
               {shortLink(text)}
             </a>
           </p>
         ))}
       </td>
-      <td className="py-2 text-sm text-ink-soft">
+      <td className="py-2 text-sm text-ink-soft max-md:col-start-2 max-md:py-0">
         <p title={person.sources.join(", ")}>{person.sources.length === 1 ? "1 source" : `${person.sources.length} sources`}</p>
         {person.passwordExposed && <p className="text-leak">password exposed</p>}
       </td>
@@ -132,10 +132,10 @@ export function PeoplePanel({ domain, people, mentions, deepSearched }: { domain
         </p>
       )}
       {people.length > 0 && (
-        <div className="overflow-x-auto border-y border-rule">
-          <table className="w-full text-left">
-            <thead className="text-sm text-ink-soft">
-              <tr className="border-b border-rule">
+        <div className="border-y border-rule md:overflow-x-auto">
+          <table className="w-full text-left max-md:block">
+            <thead className="text-sm text-ink-soft max-md:block">
+              <tr className="border-b border-rule max-md:grid max-md:grid-cols-[2rem_minmax(0,1fr)]">
                 <th className="w-8 py-2 pr-3 font-normal">
                   <input
                     type="checkbox"
@@ -145,13 +145,13 @@ export function PeoplePanel({ domain, people, mentions, deepSearched }: { domain
                   />
                 </th>
                 <th className="py-2 pr-4 font-normal">Person</th>
-                <th className="py-2 pr-4 font-normal">Role</th>
-                <th className="py-2 pr-4 font-normal">Location</th>
-                <th className="py-2 pr-4 font-normal">Links</th>
-                <th className="py-2 font-normal">Found in</th>
+                <th className="py-2 pr-4 font-normal max-md:hidden">Role</th>
+                <th className="py-2 pr-4 font-normal max-md:hidden">Location</th>
+                <th className="py-2 pr-4 font-normal max-md:hidden">Links</th>
+                <th className="py-2 font-normal max-md:hidden">Found in</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-rule">
+            <tbody className="divide-y divide-rule max-md:block">
               {people.map((person) => (
                 <PersonRow
                   key={person.label + person.emails.join()}

@@ -32,7 +32,7 @@ function entriesOf(value: object): Array<[string, unknown]> {
 
 function Fields({ value, depth }: { value: object; depth: number }) {
   return (
-    <dl className="grid grid-cols-[minmax(6rem,max-content)_1fr] gap-x-4 gap-y-1">
+    <dl className="grid grid-cols-1 gap-x-4 gap-y-1 sm:grid-cols-[minmax(6rem,max-content)_minmax(0,1fr)]">
       {entriesOf(value).map(([key, child]) => (
         <div key={key} className="contents">
           <dt className="text-ink-soft">{key}</dt>

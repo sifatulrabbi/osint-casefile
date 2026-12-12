@@ -24,7 +24,7 @@ function AdvancedMenu() {
   return (
     <details className="relative">
       <summary className="cursor-pointer list-none text-ink-soft hover:text-ink">Advanced</summary>
-      <div className="absolute left-0 z-10 mt-2 flex w-40 flex-col gap-2 border border-rule bg-sheet p-3 shadow-sm">
+      <div className="absolute right-0 z-10 mt-2 flex w-40 flex-col gap-2 border border-rule bg-sheet p-3 shadow-sm">
         <NavLink to="/lookups" className={navClass}>
           All lookups
         </NavLink>
