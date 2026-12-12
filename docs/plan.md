@@ -50,6 +50,49 @@ Each milestone works end to end before the next starts.
 5. Target page: everything about one email/username in one view, linking each finding to the next lookup.
 6. History and export: IndexedDB history, JSON/CSV export per lookup and per target.
 
+7. People at a domain, likely identity, and a simpler app. Planned in detail below.
+
+## Milestone 7 plan
+
+Goal: searching a company domain answers "who works there and who are they" on one page, and the app needs fewer pages and fewer decisions to get there.
+
+### What the API gives for a domain (checked against sequesto.com, 2026-12-12)
+
+- The quick lookups are thin: `GET /v1/breach?type=domain` returned 2 rows and `GET /v1/database-search?type=domain` 1 row. The deep breach search (a background job across sources b1, b2, b3, b5) returned 8 rows, and only it carried professional records with name, surname, job title, company, city, country and a profile link. For domains the deep search is the source that matters.
+- Rows don't all have the same fields: `domain` and `_domain`; `name` alone or `name` + `surname`; `link` and `url`; `source_db` only on some rows; rows holding nothing but a `link`; extra `_kind` and `breach_date` on some. Some fields come back already redacted by the API, and some `email` values aren't email addresses at all.
+- `GET /v1/email-osint` on a found email returns `results.api` (services the address is registered with), `results.breach` (breaches with a short note) and `results.register`, each entry `{name, website, status, type, extraData}`.
+- This key reports `lookups_left_today: null`: it has no daily cap.
+- There is no WHOIS, MX or email-format endpoint, so for a domain nobody has leaked, the honest answer is "nothing found".
+
+### Design
+
+- `src/targets/profile.ts`: one pure function that reads any leaked record into a `Profile` (emails, name, title, company, location, links, usernames, whether a password is exposed, source), using one table of field aliases (`name`+`surname`, `first_name`/`last_name`, `full_name`, `job_title`/`title`, `the_name_of_the_company`/`company`, `location` or `city`+`country`, `link`/`url`/`linkedin`, `source_db`). Emails count only if `detect` accepts them. Both features below read records through it, so a new field name is fixed in one place.
+- `src/targets/people.ts`: `collectPeople(domain, sources)` groups profiles from every saved result for the domain into people, keyed by email, or by name when a record has no usable email. Each person lists every source that mentions them. Records with only a link are kept separately as "other mentions". Pure and tested against a synthetic fixture with the real shapes.
+- `src/targets/identity.ts`: `likelyIdentity(email, sources)` merges names, titles, companies, locations and links from leaked records with the services and breaches from email OSINT, each value with the sources that support it. It is evidence, not a verified owner, and the UI says so.
+- `src/targets/summary.ts`: one line per result for the folded view ("8 records from 4 sources", "registered with 2 services, in 1 breach"), falling back to "Answer received" for lookups without a summarizer.
+- Batch pivot: the people table runs the quick email plan (email OSINT, breach search, stealer logs) for the selected emails through the existing `useStartRun`, without leaving the page, showing the cost first and asking the email OSINT purpose once for the batch. Each row shows not run / running / done with a one-line result and a link to the email's own page. Results save to history like any other run.
+- Passwords stay out of these views: a person shows "password exposed", never the value.
+- No new ports: all of this is pure functions over results we already fetch and save.
+
+### UI changes
+
+- Home: the search box with recent targets under it, replacing the History tab. `/history` keeps working for the full list and deleting.
+- Search: two buttons instead of a checklist first. "Quick look" runs the default lookups; "Go deep" adds the background jobs. "Choose lookups" opens today's checklist. For domains the deep breach search becomes part of "Quick look", since it's where the people are.
+- Target page: an "At a glance" section first. For a domain, the people table and other mentions. For an email, the likely identity box. For everything else, the key facts and leads. Below it, every result starts folded to its one-line summary and opens on click. Jobs for this target show inline with their progress.
+- Navigation: Search (home) and a running-jobs indicator. Jobs and All lookups move behind an "Advanced" menu; their routes stay.
+
+### Slices, in order
+
+Each slice is test-first and works end to end before the next.
+
+1. Synthetic fixtures (`breach_search_domain.json`, `email_osint.json`, fake names on `example.com`, real field shapes) and `profile.ts`.
+2. `people.ts` and the people table on domain target pages, from results already saved. The deep breach search joins "Quick look" for domains.
+3. Batch pivot from the people table.
+4. `identity.ts` and the likely identity box on email target pages.
+5. `summary.ts`, folded results and the "At a glance" layout.
+6. Search presets, home with recent targets, the "Advanced" menu and inline jobs.
+7. Browser check on sequesto.com: domain search, people table, batch pivot on the found emails, then the identity box on one of them.
+
 ## Open items
 
 - Response shapes are unknown until we call the API with a key; milestone 2 records the fixtures.
