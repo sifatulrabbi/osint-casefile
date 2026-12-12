@@ -43,7 +43,7 @@ const RULES: Record<Kind, Rule[]> = {
     { endpointId: "dns_resolver", params: q() },
     { endpointId: "breach", params: q("domain") },
     { endpointId: "database_search", params: q("domain") },
-    { endpointId: "breach_search", params: q("domain"), defaultOn: false },
+    { endpointId: "breach_search", params: q("domain") },
   ],
   vin: [{ endpointId: "vin", params: (value) => ({ type: "decode", query: value }) }],
   hash: [

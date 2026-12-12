@@ -21,11 +21,13 @@ export function usePlanChoice(candidate: Candidate | undefined, isDone: (lookup:
   const plan = useMemo(() => (candidate && endpoints.data ? planLookups(candidate, endpoints.data) : []), [candidate, endpoints.data]);
   const isOn = (lookup: PlannedLookup) => toggled[lookup.key] ?? (lookup.defaultOn && !isDone(lookup));
   const chosen = plan.filter(isOn);
+  const quick = plan.filter((l) => l.defaultOn && !isDone(l));
+  const deep = plan.filter((l) => !isDone(l));
 
-  function build(): { ok: true; items: RunItem[] } | { ok: false; problem: string } {
-    if (!chosen.length) return { ok: false, problem: "Pick at least one lookup." };
+  function build(lookups: PlannedLookup[] = chosen): { ok: true; items: RunItem[] } | { ok: false; problem: string } {
+    if (!lookups.length) return { ok: false, problem: "Pick at least one lookup." };
     const items: RunItem[] = [];
-    for (const lookup of chosen) {
+    for (const lookup of lookups) {
       const params = readyParams(lookup, purpose);
       if (!params) return { ok: false, problem: `Fill in Purpose to run the ${lookup.title} lookup, or untick it.` };
       items.push({ lookup, params });
@@ -37,12 +39,15 @@ export function usePlanChoice(candidate: Candidate | undefined, isDone: (lookup:
     endpoints,
     plan,
     chosen,
+    quick,
+    deep,
     isOn,
     isDone,
     toggle: (lookup: PlannedLookup, on: boolean) => setToggled((t) => ({ ...t, [lookup.key]: on })),
     purpose,
     setPurpose,
     askPurpose: chosen.some((l) => l.needsPurpose),
+    planNeedsPurpose: plan.some((l) => l.needsPurpose),
     build,
   };
 }
@@ -92,8 +97,8 @@ export function PlanChecklist({ choice, legend }: { choice: PlanChoice; legend: 
   );
 }
 
-export function PurposeField({ choice }: { choice: PlanChoice }) {
-  if (!choice.askPurpose) return null;
+export function PurposeField({ choice, whenPlanNeedsIt = false }: { choice: PlanChoice; whenPlanNeedsIt?: boolean }) {
+  if (!choice.askPurpose && !(whenPlanNeedsIt && choice.planNeedsPurpose)) return null;
   return (
     <div className="max-w-xl">
       <label htmlFor="purpose" className="block text-sm font-semibold">

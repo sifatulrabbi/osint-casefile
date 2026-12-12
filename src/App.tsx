@@ -8,15 +8,34 @@ import { SearchPage } from "./ui/SearchPage";
 import { TargetPage } from "./ui/TargetPage";
 
 const navClass = ({ isActive }: { isActive: boolean }) =>
-  `border-b-2 pb-0.5 ${isActive ? "border-ink font-semibold" : "border-transparent text-ink-soft hover:text-ink"}`;
+  `self-start border-b-2 pb-0.5 ${isActive ? "border-ink font-semibold" : "border-transparent text-ink-soft hover:text-ink"}`;
 
-function JobsLink() {
+function RunningJobs() {
   const running = useJobs().filter((j) => j.status === "starting" || j.status === "running").length;
+  if (!running) return null;
   return (
-    <NavLink to="/jobs" className={navClass}>
-      Jobs
-      {running > 0 && <span className="ml-1.5 rounded-full bg-clear px-1.5 text-xs font-semibold text-sheet">{running} running</span>}
+    <NavLink to="/jobs" className="rounded-full bg-clear px-2 text-xs font-semibold text-sheet hover:bg-clear/90">
+      {running} running
     </NavLink>
+  );
+}
+
+function AdvancedMenu() {
+  return (
+    <details className="relative">
+      <summary className="cursor-pointer list-none text-ink-soft hover:text-ink">Advanced</summary>
+      <div className="absolute left-0 z-10 mt-2 flex w-40 flex-col gap-2 border border-rule bg-sheet p-3 shadow-sm">
+        <NavLink to="/lookups" className={navClass}>
+          All lookups
+        </NavLink>
+        <NavLink to="/jobs" className={navClass}>
+          Jobs
+        </NavLink>
+        <NavLink to="/history" className={navClass}>
+          History
+        </NavLink>
+      </div>
+    </details>
   );
 }
 
@@ -39,17 +58,12 @@ export function App() {
         <div className="mx-auto flex max-w-6xl flex-wrap items-baseline justify-between gap-x-10 gap-y-2 px-6 py-3">
           <div className="flex items-baseline gap-8">
             <h1 className="text-lg font-bold tracking-tight">Casefile</h1>
-            <nav aria-label="Main" className="flex gap-5 text-sm">
+            <nav aria-label="Main" className="flex items-baseline gap-5 text-sm">
               <NavLink to="/" end className={navClass}>
                 Search
               </NavLink>
-              <NavLink to="/lookups" className={navClass}>
-                All lookups
-              </NavLink>
-              <JobsLink />
-              <NavLink to="/history" className={navClass}>
-                History
-              </NavLink>
+              <RunningJobs />
+              <AdvancedMenu />
             </nav>
           </div>
           <QuotaBar />

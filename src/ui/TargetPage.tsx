@@ -9,7 +9,9 @@ import { JOB_TITLES } from "../jobs/definitions";
 import type { Job } from "../jobs/store";
 import { sourceId, type HistoryEntry } from "../history/store";
 import { collectLeads, type LeadSource } from "../targets/leads";
+import { collectPeople } from "../targets/people";
 import { resolveTarget } from "../targets/resolve";
+import { summarize } from "../targets/summary";
 import { targetKey, targetPath } from "../targets/runs";
 import { useApiClient } from "./ApiClientContext";
 import { CardFor } from "../cards/cards";
@@ -19,6 +21,8 @@ import { HISTORY_KEY, useHistory } from "./HistoryContext";
 import { JobCard } from "./JobCard";
 import { useJobs } from "./JobsContext";
 import { LeadsPanel } from "./LeadsPanel";
+import { IdentityPanel } from "./IdentityPanel";
+import { PeoplePanel } from "./PeoplePanel";
 import { LookupResult, lookupKey, lookupQuery } from "./LookupResult";
 import { PlanChecklist, plural, PurposeField, usePlanChoice, useStartRun } from "./PlanChoice";
 import { useTargetRuns, useTargetRunsStore } from "./TargetRunsContext";
@@ -81,26 +85,31 @@ function useSavedResults(target: Candidate) {
   return saved.data ?? [];
 }
 
-function SavedResult({ entry }: { entry: HistoryEntry }) {
+function SavedResult({ entry, open }: { entry: HistoryEntry; open: boolean }) {
   return (
     <article aria-label={`${entry.title} for ${entry.target.value}`} className="border border-rule bg-sheet">
-      <header className="flex flex-wrap items-baseline justify-between gap-x-4 border-b border-rule px-4 py-2">
-        <h3 className="font-semibold">
-          {entry.title} <span className="font-mono font-normal">{entry.target.value}</span>
-        </h3>
-        <p className="text-sm text-ink-soft">Saved {savedDate.format(entry.savedAt)}</p>
-      </header>
-      <div className="p-4">
-        <CardFor endpointId={sourceId(entry.source)} data={entry.data} />
-      </div>
-      <footer className="flex flex-wrap gap-x-6 border-t border-rule px-4 py-2 text-sm text-ink-soft">
-        <ExportButtons subject={entry.target} title={entry.title} data={entry.data} />
-      </footer>
+      <details open={open} className="group">
+        <summary className="flex cursor-pointer list-none flex-wrap items-baseline justify-between gap-x-4 px-4 py-2 group-open:border-b group-open:border-rule hover:bg-paper">
+          <h3 className="font-semibold">
+            {entry.title} <span className="font-mono font-normal">{entry.target.value}</span>
+          </h3>
+          <p className="flex flex-wrap gap-x-4 text-sm text-ink-soft">
+            <span>{summarize(sourceId(entry.source), entry.data) ?? "Answer received"}</span>
+            <span>Saved {savedDate.format(entry.savedAt)}</span>
+          </p>
+        </summary>
+        <div className="p-4">
+          <CardFor endpointId={sourceId(entry.source)} data={entry.data} />
+        </div>
+        <footer className="flex flex-wrap gap-x-6 border-t border-rule px-4 py-2 text-sm text-ink-soft">
+          <ExportButtons subject={entry.target} title={entry.title} data={entry.data} />
+        </footer>
+      </details>
     </article>
   );
 }
 
-function useLeads(target: Candidate, runs: RunItem[], jobs: Job[], savedJobs: HistoryEntry[]) {
+function useSources(runs: RunItem[], jobs: Job[], savedJobs: HistoryEntry[]) {
   const client = useApiClient();
   const queryClient = useQueryClient();
   const results = useQueries({ queries: runs.map((item) => lookupQuery(client, queryClient, item)) });
@@ -113,8 +122,8 @@ function useLeads(target: Candidate, runs: RunItem[], jobs: Job[], savedJobs: Hi
     });
     for (const job of jobs) if (job.data !== undefined) sources.push({ endpointId: job.kind, title: JOB_TITLES[job.kind], data: job.data });
     for (const entry of savedJobs) sources.push({ endpointId: sourceId(entry.source), title: entry.title, data: entry.data });
-    return collectLeads(target, sources);
-  }, [target, runs, jobs, savedJobs, signature]);
+    return sources;
+  }, [runs, jobs, savedJobs, signature]);
 }
 
 function TargetView({ target, alternatives }: { target: Candidate; alternatives: Candidate[] }) {
@@ -136,8 +145,11 @@ function TargetView({ target, alternatives }: { target: Candidate; alternatives:
   );
   const startRun = useStartRun();
   const [problem, setProblem] = useState<string | null>(null);
-  const leads = useLeads(target, runs, jobs, savedJobs);
+  const sources = useSources(runs, jobs, savedJobs);
+  const leads = useMemo(() => collectLeads(target, sources), [target, sources]);
+  const people = useMemo(() => (target.kind === "domain" ? collectPeople(sources) : null), [target.kind, sources]);
   const label = KIND_LABELS[target.kind];
+  const single = jobs.length + savedJobs.length + runs.length === 1;
 
   function submit(event: FormEvent) {
     event.preventDefault();
@@ -178,6 +190,12 @@ function TargetView({ target, alternatives }: { target: Candidate; alternatives:
           )}
         </header>
 
+        {people && (
+          <PeoplePanel domain={target.value} people={people.people} mentions={people.mentions} deepSearched={sources.some((s) => s.endpointId === "breach_search")} />
+        )}
+
+        {target.kind === "email" && <IdentityPanel email={target.value} own={sources} />}
+
         <form onSubmit={submit} noValidate aria-label="Lookups for this target" className="space-y-4">
           {choice.endpoints.data && choice.plan.length === 0 && <p className="text-ink-soft">Your key has no lookups for this kind of input.</p>}
           <PlanChecklist choice={choice} legend="Each ticked lookup counts as one against your daily quota." />
@@ -206,10 +224,10 @@ function TargetView({ target, alternatives }: { target: Candidate; alternatives:
                 <JobCard key={job.id} job={job} />
               ))}
               {savedJobs.map((entry) => (
-                <SavedResult key={entry.id} entry={entry} />
+                <SavedResult key={entry.id} entry={entry} open={single} />
               ))}
               {runs.map((item) => (
-                <LookupResult key={item.lookup.key + JSON.stringify(item.params)} item={item} subject={target} />
+                <LookupResult key={item.lookup.key + JSON.stringify(item.params)} item={item} subject={target} open={single} />
               ))}
             </div>
           )}

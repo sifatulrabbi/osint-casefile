@@ -26,6 +26,12 @@ describe("planLookups", () => {
     expect(plan.find((l) => l.endpointId === "github")?.params).toEqual({ username: "torvalds" });
   });
 
+  test("a domain runs the deep breach search by default, since only it finds the people there", () => {
+    const plan = planLookups({ kind: "domain", value: "example.com" }, all);
+    expect(plan.every((l) => l.defaultOn)).toBe(true);
+    expect(plan.find((l) => l.endpointId === "breach_search")?.job).toBe("breach_search");
+  });
+
   test("covers every other kind", () => {
     const ids = (kind: Parameters<typeof planLookups>[0]["kind"], value: string) => planLookups({ kind, value }, all).map((l) => l.endpointId);
     expect(ids("phone", "+14155550123")).toEqual(["phone_osint", "breach", "breach_search"]);
