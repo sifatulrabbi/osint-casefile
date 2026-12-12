@@ -1,0 +1,106 @@
+{
+ "ExtraData": {
+  "Bio": null,
+  "Blog": "",
+  "Company": "Linux Foundation",
+  "CreatedAt": "2011-09-03T15:26:22Z",
+  "Email": null,
+  "Followers": 334609,
+  "Following": 0,
+  "Location": "Portland, OR",
+  "Name": "Linus Torvalds",
+  "ProfilePicUrl": "https://avatars.githubusercontent.com/u/1024025?v=4",
+  "ProfileUrl": "https://github.com/torvalds",
+  "PublicRepos": 13,
+  "Repositories": [
+   {
+    "description": "Linux kernel source tree",
+    "forks": 66987,
+    "language": "C",
+    "name": "linux",
+    "stars": 257725,
+    "url": "https://github.com/torvalds/linux"
+   },
+   {
+    "description": "Turn KiCad Gerber + drill files into ready-to-mill G-code for the Makera Carvera Air. Isolation milling, drilling & outline cutting with 2D/3D preview, tool library, AI config check, guided workflow & direct machine control — no FlatCAM needed.",
+    "forks": 4,
+    "language": null,
+    "name": "makera-pcb",
+    "stars": 70,
+    "url": "https://github.com/torvalds/makera-pcb"
+   },
+   {
+    "description": "Linus learns analog circuits",
+    "forks": 142,
+    "language": "C",
+    "name": "GuitarPedal",
+    "stars": 2551,
+    "url": "https://github.com/torvalds/GuitarPedal"
+   },
+   {
+    "description": "Do not use - the real upstream is  Subsurface-divelog/subsurface",
+    "forks": 70,
+    "language": "C++",
+    "name": "subsurface-for-dirk",
+    "stars": 486,
+    "url": "https://github.com/torvalds/subsurface-for-dirk"
+   },
+   {
+    "description": "Random version of microemacs with my private modificatons",
+    "forks": 335,
+    "language": "C",
+    "name": "uemacs",
+    "stars": 2217,
+    "url": "https://github.com/torvalds/uemacs"
+   },
+   {
+    "description": "Minimalist RP2350 magnetic sensor scroll wheel toy project",
+    "forks": 15,
+    "language": "C",
+    "name": "ScrollWheel",
+    "stars": 391,
+    "url": "https://github.com/torvalds/ScrollWheel"
+   },
+   {
+    "description": "Random digital audio effects",
+    "forks": 232,
+    "language": "C",
+    "name": "AudioNoise",
+    "stars": 4547,
+    "url": "https://github.com/torvalds/AudioNoise"
+   },
+   {
+    "description": "Wrapper around 'less' to colorize spelling mistakes using Hunspell",
+    "forks": 24,
+    "language": "C",
+    "name": "HunspellColorize",
+    "stars": 406,
+    "url": "https://github.com/torvalds/HunspellColorize"
+   },
+   {
+    "description": "Random odd guitar pedal design in kicad",
+    "forks": 23,
+    "language": "OpenSCAD",
+    "name": "1590A",
+    "stars": 589,
+    "url": "https://github.com/torvalds/1590A"
+   },
+   {
+    "description": "Only use for syncing with Dirk, don't use for anything else",
+    "forks": 52,
+    "language": "C",
+    "name": "libdc-for-dirk",
+    "stars": 414,
+    "url": "https://github.com/torvalds/libdc-for-dirk"
+   }
+  ],
+  "Twitter": null,
+  "UpdatedAt": "2026-11-01T20:12:14Z",
+  "Username": "torvalds"
+ },
+ "taken": true,
+ "_meta": {
+  "request_id": "req_fixture",
+  "lookups_left_today": null
+ }
+}

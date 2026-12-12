@@ -1,0 +1,335 @@
+{
+ "endpoints": [
+  {
+   "name": "breach",
+   "path": "/v1/breach",
+   "methods": [
+    "GET",
+    "POST"
+   ],
+   "counts_as_lookup": true,
+   "description": "Search breach and leak indexes."
+  },
+  {
+   "name": "breach_search",
+   "path": "/v1/breach/search",
+   "methods": [
+    "POST"
+   ],
+   "counts_as_lookup": true,
+   "description": "Start a deep breach search across every source. Returns `202` with a `poll` path; poll it until `status` is `completed`. Counts as one lookup."
+  },
+  {
+   "name": "breach_search_poll",
+   "path": "/v1/breach/search/{job_id}",
+   "methods": [
+    "GET"
+   ],
+   "counts_as_lookup": false,
+   "description": "Poll a deep breach search. Free. Only the key that started the job can read it; jobs are kept 30 minutes."
+  },
+  {
+   "name": "database_search",
+   "path": "/v1/database-search",
+   "methods": [
+    "GET",
+    "POST"
+   ],
+   "counts_as_lookup": true,
+   "description": "Search stealer-log and combo-list collections."
+  },
+  {
+   "name": "discord",
+   "path": "/v1/discord",
+   "methods": [
+    "GET",
+    "POST"
+   ],
+   "counts_as_lookup": true,
+   "description": "Search leaked Discord account records."
+  },
+  {
+   "name": "email_osint",
+   "path": "/v1/email-osint",
+   "methods": [
+    "GET",
+    "POST"
+   ],
+   "counts_as_lookup": true,
+   "description": "Where an e-mail address is registered and which breaches it appears in."
+  },
+  {
+   "name": "phone_osint",
+   "path": "/v1/phone-osint",
+   "methods": [
+    "GET",
+    "POST"
+   ],
+   "counts_as_lookup": true,
+   "description": "Carrier, line type, country, linked accounts and risk score of a phone number."
+  },
+  {
+   "name": "footprint_create",
+   "path": "/v1/footprint/create-task",
+   "methods": [
+    "GET",
+    "POST"
+   ],
+   "counts_as_lookup": true,
+   "description": "Start a footprint scan: which of 100+ platforms an e-mail or username is registered on. Returns a `task_id`. Counts as one lookup."
+  },
+  {
+   "name": "footprint_poll",
+   "path": "/v1/footprint/get-task",
+   "methods": [
+    "GET"
+   ],
+   "counts_as_lookup": false,
+   "description": "Poll a footprint scan about once a second while `status` is `running`, `queued`, `pending`, `processing` or `started`. Free."
+  },
+  {
+   "name": "ip",
+   "path": "/v1/ip",
+   "methods": [
+    "GET",
+    "POST"
+   ],
+   "counts_as_lookup": true,
+   "description": "Open ports, services, location and network of an IP address."
+  },
+  {
+   "name": "dns_resolver",
+   "path": "/v1/dns-resolver",
+   "methods": [
+    "GET",
+    "POST"
+   ],
+   "counts_as_lookup": true,
+   "description": "Resolve hostnames to IP addresses."
+  },
+  {
+   "name": "twitter",
+   "path": "/v1/twitter-osint",
+   "methods": [
+    "GET",
+    "POST"
+   ],
+   "counts_as_lookup": true,
+   "description": "Public X (Twitter) profile, recent posts and a summary."
+  },
+  {
+   "name": "github",
+   "path": "/v1/github-lookup",
+   "methods": [
+    "GET",
+    "POST"
+   ],
+   "counts_as_lookup": true,
+   "description": "Public GitHub profile."
+  },
+  {
+   "name": "reddit",
+   "path": "/v1/reddit",
+   "methods": [
+    "GET",
+    "POST"
+   ],
+   "counts_as_lookup": true,
+   "description": "Public Reddit profile."
+  },
+  {
+   "name": "twitch",
+   "path": "/v1/twitch",
+   "methods": [
+    "GET",
+    "POST"
+   ],
+   "counts_as_lookup": true,
+   "description": "Public Twitch profile."
+  },
+  {
+   "name": "steam",
+   "path": "/v1/steam-lookup",
+   "methods": [
+    "GET",
+    "POST"
+   ],
+   "counts_as_lookup": true,
+   "description": "Public Steam profile."
+  },
+  {
+   "name": "xbox",
+   "path": "/v1/xbox-lookup",
+   "methods": [
+    "GET",
+    "POST"
+   ],
+   "counts_as_lookup": true,
+   "description": "Public Xbox profile."
+  },
+  {
+   "name": "tiktok_resolver",
+   "path": "/v1/tiktok-resolver",
+   "methods": [
+    "GET",
+    "POST"
+   ],
+   "counts_as_lookup": true,
+   "description": "Who shared a TikTok link."
+  },
+  {
+   "name": "instagram_resolver",
+   "path": "/v1/instagram-resolver",
+   "methods": [
+    "GET",
+    "POST"
+   ],
+   "counts_as_lookup": true,
+   "description": "Who shared an Instagram post or reel link."
+  },
+  {
+   "name": "roblox",
+   "path": "/v1/roblox",
+   "methods": [
+    "GET",
+    "POST"
+   ],
+   "counts_as_lookup": true,
+   "description": "Discord accounts linked to a Roblox account."
+  },
+  {
+   "name": "discord_to_roblox",
+   "path": "/v1/discord-to-roblox",
+   "methods": [
+    "GET",
+    "POST"
+   ],
+   "counts_as_lookup": true,
+   "description": "Roblox accounts linked to a Discord account."
+  },
+  {
+   "name": "minecraft",
+   "path": "/v1/minecraft",
+   "methods": [
+    "GET",
+    "POST"
+   ],
+   "counts_as_lookup": true,
+   "description": "Minecraft profile, name history and leaked records in one call."
+  },
+  {
+   "name": "minecraft_profile",
+   "path": "/v1/minecraft-lookup-v2",
+   "methods": [
+    "GET",
+    "POST"
+   ],
+   "counts_as_lookup": true,
+   "description": "Public Minecraft profile."
+  },
+  {
+   "name": "chess",
+   "path": "/v1/chess-osint",
+   "methods": [
+    "GET",
+    "POST"
+   ],
+   "counts_as_lookup": true,
+   "description": "Chess.com profile, ratings, clubs and leaked records."
+  },
+  {
+   "name": "gta_players",
+   "path": "/v1/gta/players",
+   "methods": [
+    "GET",
+    "POST"
+   ],
+   "counts_as_lookup": true,
+   "description": "Find GTA Online players by name or Rockstar ID."
+  },
+  {
+   "name": "gta_spotted",
+   "path": "/v1/gta/spotted",
+   "methods": [
+    "GET",
+    "POST"
+   ],
+   "counts_as_lookup": true,
+   "description": "Where and when GTA Online players were seen."
+  },
+  {
+   "name": "vin",
+   "path": "/v1/vin",
+   "methods": [
+    "GET",
+    "POST"
+   ],
+   "counts_as_lookup": true,
+   "description": "Decode VINs and look up makes, models and manufacturers."
+  },
+  {
+   "name": "machine_viewer_stats",
+   "path": "/v1/machine_viewer/stats",
+   "methods": [
+    "GET"
+   ],
+   "counts_as_lookup": true,
+   "description": "Machine viewer statistics."
+  },
+  {
+   "name": "machine_viewer_search",
+   "path": "/v1/machine_viewer/search",
+   "methods": [
+    "GET"
+   ],
+   "counts_as_lookup": true,
+   "description": "Search infected machines from stealer logs."
+  },
+  {
+   "name": "machine_info",
+   "path": "/v1/machine_viewer/machines/{machine_id}/info",
+   "methods": [
+    "GET"
+   ],
+   "counts_as_lookup": true,
+   "description": "Details of one machine."
+  },
+  {
+   "name": "machine_files",
+   "path": "/v1/machine_viewer/machines/{machine_id}/files/treeview",
+   "methods": [
+    "GET"
+   ],
+   "counts_as_lookup": true,
+   "description": "File tree of a machine."
+  },
+  {
+   "name": "machine_download",
+   "path": "/v1/machine_viewer/machines/{machine_id}/download",
+   "methods": [
+    "GET"
+   ],
+   "counts_as_lookup": true,
+   "description": "Download every file of a machine as a zip."
+  },
+  {
+   "name": "file_info",
+   "path": "/v1/machine_viewer/files/{file_id}/info",
+   "methods": [
+    "GET"
+   ],
+   "counts_as_lookup": true,
+   "description": "One file, with its content as text."
+  },
+  {
+   "name": "file_download",
+   "path": "/v1/machine_viewer/files/{file_id}/download",
+   "methods": [
+    "GET"
+   ],
+   "counts_as_lookup": true,
+   "description": "Download one file."
+  }
+ ],
+ "request_id": "req_fixture"
+}

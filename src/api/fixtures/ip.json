@@ -1,0 +1,173 @@
+{
+ "ipleaks": {
+  "region_code": "QLD",
+  "tags": [
+   "pqc"
+  ],
+  "ip": 16843009,
+  "area_code": null,
+  "domains": [
+   "cnbc.com",
+   "one.one",
+   "condenast.com"
+  ],
+  "hostnames": [
+   "test.cnbc.com",
+   "one.one.one.one",
+   "guestnet.condenast.com"
+  ],
+  "country_code": "AU",
+  "org": "APNIC Research and Development",
+  "data": [
+   {
+    "asn": "AS13335",
+    "os": null,
+    "timestamp": "2026-12-10T03:52:31.766544",
+    "isp": "Cloudflare, Inc.",
+    "transport": "tcp",
+    "tcp": {
+     "fp": "t1_64_65535_13_MSTNW_df,id0",
+     "raw": "4500003c000040003906195ea012ffff033b0000020405b40402080ad410f58ffac772f70103030d"
+    },
+    "hostnames": [
+     "one.one.one.one"
+    ],
+    "link": "Ethernet or modem",
+    "location": {
+     "city": "Brisbane",
+     "region_code": "QLD",
+     "area_code": null,
+     "longitude": 153.0175,
+     "latitude": -27.48159,
+     "country_code": "AU",
+     "country_name": "Australia"
+    },
+    "dns": {
+     "software": null,
+     "recursive": true,
+     "resolver_id": "sjc07",
+     "resolver_hostname": null
+    },
+    "ip": 16843009,
+    "domains": [
+     "one.one"
+    ],
+    "org": "APNIC Research and Development",
+    "data": "\nRecursion: enabled\nResolver ID: sjc07",
+    "port": 53,
+    "opts": {},
+    "ip_str": "1.1.1.1"
+   },
+   {
+    "udp": {
+     "fp": "u1_64_df",
+     "raw": "45000049950d40003a11ec7c003557fc"
+    },
+    "os": null,
+    "timestamp": "2026-12-10T04:00:25.847244",
+    "isp": "Cloudflare, Inc.",
+    "transport": "udp",
+    "asn": "AS13335",
+    "hostnames": [
+     "one.one.one.one"
+    ],
+    "location": {
+     "city": "Brisbane",
+     "region_code": "QLD",
+     "area_code": null,
+     "longitude": 153.0175,
+     "latitude": -27.48159,
+     "country_code": "AU",
+     "country_name": "Australia"
+    },
+    "dns": {
+     "software": null,
+     "recursive": true,
+     "resolver_id": "for01",
+     "resolver_hostname": null
+    },
+    "ip": 16843009,
+    "domains": [
+     "one.one"
+    ],
+    "org": "APNIC Research and Development",
+    "data": "\nRecursion: enabled\nResolver ID: for01",
+    "port": 53,
+    "opts": {
+     "raw": "34ef81800001000100000000026964067365727665720000100003c00c0010000300000000000605666f723031"
+    },
+    "ip_str": "1.1.1.1"
+   }
+  ],
+  "asn": "AS13335",
+  "city": "Brisbane",
+  "latitude": -27.48159,
+  "isp": "Cloudflare, Inc.",
+  "longitude": 153.0175,
+  "last_update": "2026-12-10T04:00:25.847244",
+  "country_name": "Australia",
+  "ip_str": "1.1.1.1",
+  "os": null,
+  "ports": [
+   161,
+   2082,
+   2083,
+   69,
+   2086,
+   2087,
+   2095,
+   80,
+   8880,
+   8080,
+   53,
+   8443,
+   443,
+   2096
+  ]
+ },
+ "ipinfo": {
+  "ipVersion": 4,
+  "ipAddress": "1.1.1.1",
+  "latitude": -33.8688,
+  "longitude": 151.209,
+  "countryName": "Australia",
+  "countryCode": "AU",
+  "capital": "Canberra",
+  "phoneCodes": [
+   61
+  ],
+  "timeZones": [
+   "Antarctica/Macquarie",
+   "Australia/Adelaide",
+   "Australia/Brisbane",
+   "Australia/Broken_Hill",
+   "Australia/Darwin",
+   "Australia/Eucla",
+   "Australia/Hobart",
+   "Australia/Lindeman",
+   "Australia/Lord_Howe",
+   "Australia/Melbourne",
+   "Australia/Perth",
+   "Australia/Sydney"
+  ],
+  "zipCode": "4000",
+  "cityName": "Sydney",
+  "regionName": "New South Wales",
+  "regionCode": "NSW",
+  "continent": "Oceania",
+  "continentCode": "OC",
+  "currencies": [
+   "AUD"
+  ],
+  "languages": [
+   "en"
+  ],
+  "asn": "13335",
+  "asnOrganization": "Cloudflare, Inc.",
+  "isProxy": false
+ },
+ "_meta": {
+  "request_id": "req_fixture",
+  "lookups_left_today": null
+ }
+}

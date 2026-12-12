@@ -1,0 +1,16 @@
+{
+ "id": "job_fixture",
+ "poll": "/v1/breach/search/job_fixture",
+ "query_type": "email",
+ "sources": [
+  "b1",
+  "b2",
+  "b3",
+  "b5"
+ ],
+ "status": "running",
+ "_meta": {
+  "request_id": "req_fixture",
+  "lookups_left_today": null
+ }
+}

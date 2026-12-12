@@ -1,0 +1,42 @@
+{
+ "api": "My OSINT API",
+ "elapsed_ms": 37.6,
+ "timestamp": "Dec 12th 04:59",
+ "query_type": "email",
+ "results_count": 1826,
+ "breach_data": [
+  {
+   "domain": "example.com",
+   "email": "test@example.com",
+   "password": "redacted-password-1",
+   "source_db": "My OSINT API"
+  },
+  {
+   "domain": "example.com",
+   "email": "test@example.com",
+   "password": "redacted-password-2",
+   "source_db": "My OSINT API"
+  },
+  {
+   "domain": "example.com",
+   "email": "test@example.com",
+   "password": "redacted-password-3",
+   "source_db": "My OSINT API"
+  }
+ ],
+ "sources": {
+  "b1": {
+   "status": "completed",
+   "count": 1000
+  },
+  "b2": {
+   "status": "completed",
+   "count": 826
+  }
+ },
+ "deep_search": "/v1/breach/search",
+ "_meta": {
+  "request_id": "req_fixture",
+  "lookups_left_today": null
+ }
+}

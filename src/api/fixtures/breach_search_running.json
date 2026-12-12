@@ -1,0 +1,42 @@
+{
+ "breach_data": [
+  {
+   "domain": "example.com",
+   "email": "test@example.com",
+   "password": "redacted-password-1",
+   "source_db": "My OSINT API"
+  },
+  {
+   "domain": "example.com",
+   "email": "test@example.com",
+   "password": "redacted-password-2",
+   "source_db": "My OSINT API"
+  }
+ ],
+ "id": "job_fixture",
+ "query_type": "email",
+ "results_count": 1826,
+ "sources": {
+  "b1": {
+   "count": 1000,
+   "status": "completed"
+  },
+  "b2": {
+   "count": 826,
+   "status": "completed"
+  },
+  "b3": {
+   "count": 0,
+   "status": "pending"
+  },
+  "b5": {
+   "count": 0,
+   "status": "pending"
+  }
+ },
+ "status": "running",
+ "_meta": {
+  "request_id": "req_fixture",
+  "lookups_left_today": null
+ }
+}

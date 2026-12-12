@@ -1,0 +1,49 @@
+{
+ "query": "torvalds",
+ "results": [
+  {
+   "ExtraData": {
+    "category": "dev"
+   },
+   "category": "dev",
+   "domain": "forum.arduino.cc",
+   "name": "Arduino",
+   "profile_url": "https://forum.arduino.cc/u/torvalds",
+   "taken": true
+  },
+  {
+   "ExtraData": {
+    "category": "dev"
+   },
+   "category": "dev",
+   "domain": "bitbucket.org",
+   "name": "Bitbucket",
+   "profile_url": "https://bitbucket.org/torvalds/",
+   "taken": true
+  },
+  {
+   "ExtraData": {
+    "category": "dev",
+    "is_private": false
+   },
+   "category": "dev",
+   "domain": "codecademy.com",
+   "name": "Codecademy",
+   "profile_url": "https://www.codecademy.com/profiles/torvalds",
+   "taken": true
+  }
+ ],
+ "stats": {
+  "checked": 2550,
+  "elapsed": "199.4s",
+  "found": 3,
+  "total_modules": 2550
+ },
+ "status": "done",
+ "task_id": "task_fixture",
+ "type": "username",
+ "_meta": {
+  "request_id": "req_fixture",
+  "lookups_left_today": null
+ }
+}

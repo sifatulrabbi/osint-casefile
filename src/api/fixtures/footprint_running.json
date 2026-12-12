@@ -1,0 +1,17 @@
+{
+ "query": "torvalds",
+ "results": [],
+ "stats": {
+  "checked": 1183,
+  "elapsed": "93.3s",
+  "found": 34,
+  "total_modules": 2550
+ },
+ "status": "running",
+ "task_id": "task_fixture",
+ "type": "username",
+ "_meta": {
+  "request_id": "req_fixture",
+  "lookups_left_today": null
+ }
+}
