@@ -26,6 +26,20 @@ describe("people at a domain", () => {
     expect(requested).toEqual([]);
   });
 
+  test("waits for saved results before saying the deep search hasn't run", async () => {
+    const store = freshHistory();
+    await store.save(savedDeepSearch());
+    let release = () => {};
+    const loaded = new Promise<void>((resolve) => (release = resolve));
+    const slowStore = { ...store, forTarget: async (target: Parameters<typeof store.forTarget>[0]) => (await loaded, store.forTarget(target)) };
+    openApp("/target/domain/example.com", slowStore);
+    await screen.findByRole("heading", { name: "example.com" });
+    expect(screen.queryByText(/Run the deep breach search/)).toBeNull();
+    release();
+    const people = await screen.findByRole("region", { name: "People at example.com" });
+    expect(within(people).getAllByRole("row").length).toBe(4);
+  });
+
   test("tells you the deep search is where people come from when it hasn't run", async () => {
     openApp("/target/domain/example.com", freshHistory());
     const people = await screen.findByRole("region", { name: "People at example.com" });

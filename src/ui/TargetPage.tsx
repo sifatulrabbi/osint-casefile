@@ -82,7 +82,7 @@ function useSavedResults(target: Candidate) {
     }
     runs.add(target, items);
   }, [saved.data, queryClient, runs, target]);
-  return saved.data ?? [];
+  return { saved: saved.data ?? [], loaded: !saved.isPending };
 }
 
 function SavedResult({ entry, open }: { entry: HistoryEntry; open: boolean }) {
@@ -129,7 +129,7 @@ function useSources(runs: RunItem[], jobs: Job[], savedJobs: HistoryEntry[]) {
 function TargetView({ target, alternatives }: { target: Candidate; alternatives: Candidate[] }) {
   const runs = useTargetRuns(target);
   const allJobs = useJobs();
-  const saved = useSavedResults(target);
+  const { saved, loaded } = useSavedResults(target);
   const savedJobEntries = useMemo(() => saved.filter((e) => e.source.type === "job"), [saved]);
   const jobs = useMemo(
     () => allJobs.filter((j) => j.label === target.value && !(j.data === undefined && !isActive(j) && savedJobEntries.some((e) => sameJob(j, e)))),
@@ -190,7 +190,7 @@ function TargetView({ target, alternatives }: { target: Candidate; alternatives:
           )}
         </header>
 
-        {people && (
+        {people && loaded && (
           <PeoplePanel domain={target.value} people={people.people} mentions={people.mentions} deepSearched={sources.some((s) => s.endpointId === "breach_search")} />
         )}
 
