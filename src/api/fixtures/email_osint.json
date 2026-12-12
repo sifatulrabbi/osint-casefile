@@ -1,0 +1,11 @@
+{
+  "results": {
+    "api": [
+      { "extraData": {}, "name": "autods", "status": "VALID", "type": "api", "website": "autods.com" },
+      { "extraData": {}, "name": "github", "status": "VALID", "type": "api", "website": "github.com" }
+    ],
+    "breach": [{ "extraData": ["Peopledatalabs.com: 2015-01"], "name": "leakcheck", "status": "VALID", "type": "breach", "website": "leakcheck.io" }],
+    "register": []
+  },
+  "_meta": { "request_id": "req_0000000000000003", "lookups_left_today": null }
+}

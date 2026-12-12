@@ -1,0 +1,9 @@
+{
+  "execution_time": "0.0063s",
+  "query": "example.com",
+  "results": [{ "domain": "example.com", "email": "10001+200000000001", "password": "redacted-password-1" }],
+  "results_count": 1,
+  "status": "success",
+  "type": "domain",
+  "_meta": { "request_id": "req_0000000000000002", "lookups_left_today": null }
+}

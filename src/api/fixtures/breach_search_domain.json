@@ -1,0 +1,54 @@
+{
+  "breach_data": [
+    { "domain": "example.com", "email": "10001+200000000001", "password": "redacted-password-1", "source_db": "My OSINT API" },
+    {
+      "_domain": "example.com",
+      "address": "23 characters",
+      "email": "ana.ruiz@example.com",
+      "name": "ana ruiz",
+      "source_db": "1000_EXAMPLE_PEOPLE_DATA_2019",
+      "url": "https://www.linkedin.com/in/ana-ruiz-000001",
+      "username": "ana-ruiz-000001"
+    },
+    {
+      "category": "Computer Software",
+      "city": "Gent",
+      "country": "Belgium",
+      "date": "2021-04-03 16:54:54",
+      "email": "ben@example.com",
+      "industry": "Computer Software",
+      "job_title": "Co-Founder & CTO",
+      "link": "https://www.linkedin.com/in/ben-okafor-000002",
+      "location": "Ghent, Flemish Region, Belgium",
+      "name": "Ben",
+      "surname": "Okafor",
+      "the_name_of_the_company": "Example Co",
+      "website": "https://example.com"
+    },
+    { "link": "example.com" },
+    {
+      "category": "Computer Software",
+      "city": "Gent",
+      "country": "Belgium",
+      "date": "2021-04-03 16:54:54",
+      "email": "ben@example.com",
+      "industry": "Computer Software",
+      "job_title": "Co-Founder & CTO",
+      "link": "https://www.linkedin.com/in/ben-okafor-000002",
+      "location": "Ghent, Flemish Region, Belgium",
+      "name": "Ben",
+      "surname": "Okafor",
+      "the_name_of_the_company": "Example Co",
+      "website": "https://example.com"
+    },
+    { "link": "example.com" },
+    { "_kind": "stealer_log", "breach_date": "2026-09-22T19:00:05+02:00", "password": "redacted-password-2", "url": "https://example.com/login", "username": "cara.login.000003" },
+    { "_kind": "stealer_log", "breach_date": "2026-09-22T12:31:33+02:00", "password": "redacted-password-3", "url": "example.com", "username": "cara.login.000003" }
+  ],
+  "id": "00000000-0000-4000-8000-000000000001",
+  "query_type": "domain",
+  "results_count": 8,
+  "sources": { "b1": { "count": 1, "status": "completed" }, "b2": { "count": 1, "status": "completed" }, "b3": { "count": 4, "status": "completed" }, "b5": { "count": 2, "status": "completed" } },
+  "status": "completed",
+  "_meta": { "request_id": "req_0000000000000001", "lookups_left_today": null }
+}
